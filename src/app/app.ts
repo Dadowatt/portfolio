@@ -3,17 +3,16 @@ import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import {
-  LucideCode2,
   LucidePanelsTopLeft,
   LucideBrainCircuit,
   LucideDownload,
-  LucideMonitor,
   LucideServer,
-  LucideWorkflow,
   LucideMail,
   LucideArrowUpRight,
   LucideHeart,
-  LucideMapPin
+  LucideMapPin,
+  LucidePhone,
+  LucideClock,
 } from '@lucide/angular';
 
 import {
@@ -29,17 +28,16 @@ import {
   standalone: true,
   imports: [
     FormsModule,
-    LucideCode2,
     LucidePanelsTopLeft,
     LucideBrainCircuit,
     LucideDownload,
-    LucideMonitor,
     LucideServer,
-    LucideWorkflow,
     LucideMail,
     LucideArrowUpRight,
     LucideHeart,
-    LucideMapPin
+    LucideMapPin,
+    LucidePhone,
+    LucideClock,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'

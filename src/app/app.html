@@ -508,22 +508,6 @@
           Une opportunité, un projet ou simplement une question ? Je serai ravie
           d'en discuter.
         </p>
-        <a
-          [href]="profile.github"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-link contact-github"
-        >
-          <svg class="github-icon" aria-hidden="true">
-            <use href="#github-logo"></use>
-          </svg>
-          Retrouvez mes projets sur GitHub
-          <svg
-            lucideArrowUpRight
-            class="external-link-icon"
-            aria-hidden="true"
-          ></svg>
-        </a>
       </div>
       <form class="contact-form" (ngSubmit)="sendMessage()">
         <div class="form-two">
@@ -573,49 +557,61 @@
         <p class="form-notice" role="status">{{ contactNotice }}</p>
         }
       </form>
-      <aside class="contact-details">
-        <div class="contact-item">
-          <span class="contact-item-icon">
-            <svg lucideMapPin aria-hidden="true"></svg>
-          </span>
-          <div><b>Localisation</b><span>{{ profile.location }}</span></div>
-        </div>
-        <div class="contact-item">
-          <span class="contact-item-icon">
-            <svg lucideMail aria-hidden="true"></svg>
-          </span>
+      
+<aside class="contact-details">
 
-          <div>
-            <b>E-mail</b
-            ><span>{{ profile.email || 'Adresse à renseigner' }}</span>
-          </div>
-        </div>
-        <div class="contact-item">
-          <span class="contact-item-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.12c-3.09.67-3.74-1.31-3.74-1.31-.5-1.29-1.23-1.63-1.23-1.63-1.01-.68.08-.66.08-.66 1.11.08 1.7 1.14 1.7 1.14.98 1.69 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.47-.28-5.06-1.23-5.06-5.49 0-1.21.43-2.2 1.14-2.97-.11-.28-.5-1.41.11-2.93 0 0 .93-.3 3.05 1.13a10.5 10.5 0 0 1 5.55 0c2.11-1.43 3.04-1.13 3.04-1.13.61 1.52.23 2.65.11 2.93.71.77 1.13 1.76 1.13 2.97 0 4.27-2.59 5.21-5.07 5.49.4.34.75 1.01.75 2.04v3.03c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"
-              />
-            </svg>
-          </span>
+  <!-- Localisation -->
+  <div class="contact-item">
+    <span class="contact-item-icon">
+      <svg lucideMapPin aria-hidden="true"></svg>
+    </span>
+    <div>
+      <b>Localisation</b>
+      <span>{{ profile.location }}</span>
+    </div>
+  </div>
 
-          <div>
-            <b>GitHub</b
-            ><a
-              [href]="profile.github"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              github.com/Dadowatt
-              <svg
-                lucideArrowUpRight
-                class="external-link-icon"
-                aria-hidden="true"
-              ></svg>
-            </a>
-          </div>
-        </div>
-      </aside>
+  <!-- E-mail -->
+  <div class="contact-item">
+    <span class="contact-item-icon">
+      <svg lucideMail aria-hidden="true"></svg>
+    </span>
+    <div>
+      <b>E-mail</b>
+      <span>{{ profile.email || 'Adresse à renseigner' }}</span>
+    </div>
+  </div>
+
+  <!-- Téléphone -->
+  <div class="contact-item">
+    <span class="contact-item-icon">
+      <svg lucidePhone aria-hidden="true"></svg>
+    </span>
+    <div>
+      <b>Téléphone</b>
+      @if (profile.phone) {
+        <a [href]="'tel:' + profile.phone">
+          {{ profile.phone }}
+        </a>
+      } @else {
+        <span>Numéro à renseigner</span>
+      }
+    </div>
+  </div>
+
+  <!-- Disponibilité -->
+  <div class="contact-item">
+    <span class="contact-item-icon">
+      <svg lucideClock aria-hidden="true"></svg>
+    </span>
+    <div>
+      <b>Disponibilité</b>
+      <span>{{ profile.availability || 'Horaires à préciser' }}</span>
+    </div>
+  </div>
+
+</aside>
+
     </section>
   </main>
 

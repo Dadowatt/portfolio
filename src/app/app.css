@@ -752,7 +752,7 @@ h2 em {
   flex: 1;
 }
 .project-preview {
-  height: 190px;
+  height: 220px;
   overflow: hidden;
   position: relative;
   background: linear-gradient(145deg, #0f2a2b, #102026 75%);
@@ -1421,9 +1421,7 @@ h2 em {
   .form-two {
     grid-template-columns: 1fr;
   }
-  .project-preview {
-    height: 170px;
-  }
+ 
   .brand {
     font-size: 13px;
   }
@@ -1509,19 +1507,20 @@ h2 em {
 }
 
 
-/* Conserver l'en-tête et afficher l'image en dessous */
-.project-preview:has(.project-preview-image) {
-  height: auto;
-  background: transparent;
-}
-
-/* Image réelle du projet */
+/* Images des projets : cadre de hauteur identique */
 .project-preview-image {
+  position: absolute;
+  top: 25px;
+  left: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: calc(100% - 25px);
+  object-fit: fill;
+  object-position: center;
+  background: #151714;
   border-radius: 0;
 }
+
 
 /* En-tête conservé pour tous les projets */
 .fake-browser {

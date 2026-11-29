@@ -14,7 +14,9 @@ export const profile = {
   github: 'https://github.com/Dadowatt',
   linkedin: 'https://www.linkedin.com/in/dado-watt-417971152/',
   cv: '/documents/CV-Dado-Watt.pdf',
-  location: 'Dakar, Sénégal'
+  location: 'Dakar, Sénégal',
+  phone: '(+221) 77-665-54-20',
+  availability: 'Lun - Vend (9H - 22H)',
 };
 
 export interface PortfolioProject {
@@ -58,18 +60,22 @@ export const projects: PortfolioProject[] = [
     previewLabel: 'AdmiGuide',
     previewCategory: 'Orientation administrative'
   },
+  
   {
     slug: 'jojnews',
     name: 'JOJ News',
-    image: '/images/projects/jojnews.png',
     category: 'Application web · Actualités sportives',
     description: 'Application web de publication d\'actualités sportives avec gestion des articles, commentaires et notifications automatiques par e-mail.',
     technologies: ['Django', 'MySQL', 'Bootstrap 5', 'Django Signals'],
+    image: '/images/projects/jojnews.png',
     github: 'https://github.com/Dadowatt/joj_news',
     githubLabel: 'Code source',
+    demo: 'https://drive.google.com/file/d/1XtALGiF0rgwY6TfKPx7pwa3zOrjkVtFW/view',
+    demoLabel: 'Voir la démo',
     previewLabel: 'JOJ News',
     previewCategory: 'Actualités sportives'
   },
+
   {
     slug: 'ecostock',
     name: 'Eco-Stock',
@@ -148,9 +154,13 @@ export const projects: PortfolioProject[] = [
 ];
 
 export const skills = [
-  { short: 'A', name: 'Angular', type: 'frontend', image: '/images/skills/angular.png' },
-  { short: 'TS', name: 'TypeScript', type: 'frontend', image: '/images/skills/typescript.png' },
+  { short: 'HTML', name: 'HTML', type: 'frontend', image: '/images/skills/html.png' },
+  { short: 'CSS', name: 'CSS', type: 'frontend', image: '/images/skills/css.png' },
+  { short: 'JS', name: 'JavaScript', type: 'frontend', image: '/images/skills/javascript.png' },
+  { short: 'PHP', name: 'PHP', type: 'frontend', image: '/images/skills/php.png' },
   { short: 'Py', name: 'Python', type: 'backend', image: '/images/skills/python.png' },
+  { short: 'A', name: 'Angular', type: 'frontend', image: '/images/skills/angular.png' },
+  { short: 'L', name: 'Laravel', type: 'backend', image: '/images/skills/laravel.png' },
   { short: 'Dj', name: 'Django', type: 'backend', image: '/images/skills/django.png' },
   { short: 'API', name: 'FastAPI', type: 'backend', image: '/images/skills/fastapi.png' },
   { short: 'CSS', name: 'Tailwind CSS', type: 'frontend', image: '/images/skills/tailwind.png' },
@@ -158,11 +168,7 @@ export const skills = [
   { short: 'Git', name: 'Git / GitHub', type: 'tools', image: '/images/skills/git.png' },
   { short: 'D', name: 'Docker', type: 'tools', image: '/images/skills/docker.png' },
   { short: 'Fg', name: 'Figma', type: 'tools', image: '/images/skills/figma.png' },
-  { short: 'L', name: 'Laravel', type: 'backend', image: '/images/skills/laravel.png' },
   { short: 'N', name: 'Node.js', type: 'backend', image: '/images/skills/nodejs.png' },
-  { short: 'JS', name: 'JavaScript', type: 'frontend', image: '/images/skills/javascript.png' },
-  { short: 'HTML', name: 'HTML', type: 'frontend', image: '/images/skills/html.png' },
-  { short: 'CSS', name: 'CSS', type: 'frontend', image: '/images/skills/css.png' }
 ];
 
 export const services = [
