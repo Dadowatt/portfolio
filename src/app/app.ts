@@ -1,7 +1,7 @@
 
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-
+import { ScrollRevealDirective } from './scroll-reveal.directive';
 import {
   LucidePanelsTopLeft,
   LucideBrainCircuit,
@@ -13,6 +13,9 @@ import {
   LucideMapPin,
   LucidePhone,
   LucideClock,
+  LucideBot,
+  LucideCloudUpload,
+  LucideDatabase,
 } from '@lucide/angular';
 
 import {
@@ -20,7 +23,7 @@ import {
   projects,
   services,
   skills,
-  timeline
+  timeline,
 } from './portfolio-data';
 
 @Component({
@@ -38,6 +41,10 @@ import {
     LucideMapPin,
     LucidePhone,
     LucideClock,
+    ScrollRevealDirective,
+    LucideBot,
+    LucideCloudUpload,
+    LucideDatabase,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'

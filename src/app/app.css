@@ -1576,3 +1576,28 @@ h2 em {
   outline-offset: 3px;
 }
 
+
+/* Apparition progressive au défilement */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal {
+    opacity: 0;
+    translate: 0 25px;
+
+    transition:
+      opacity 650ms ease,
+      translate 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 200ms ease,
+      border-color 200ms ease;
+
+    transition-delay:
+      var(--reveal-delay, 0ms),
+      var(--reveal-delay, 0ms),
+      0ms,
+      0ms;
+  }
+
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

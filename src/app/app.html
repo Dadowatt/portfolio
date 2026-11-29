@@ -30,14 +30,6 @@
 
       <a
         class="nav-link"
-        href="#about"
-        [class.active]="activeSection === 'about'"
-        (click)="setActiveSection('about')"
-        >À propos</a
-      >
-
-      <a
-        class="nav-link"
         href="#skills"
         [class.active]="activeSection === 'skills'"
         (click)="setActiveSection('skills')"
@@ -67,6 +59,13 @@
         (click)="setActiveSection('experience')"
         >Parcours</a
       >
+      <a
+        class="nav-link"
+        href="#contact"
+        [class.active]="activeSection === 'contact'"
+        (click)="setActiveSection('contact')"
+        >Contacts</a
+      >
     </nav>
 
     <a class="top-contact" href="#contact"
@@ -88,7 +87,6 @@
   @if (menuOpen) {
   <nav class="nav-mobile" id="mobile-menu" aria-label="Navigation mobile">
     <a href="#home" (click)="closeMenu()">Accueil</a>
-    <a href="#about" (click)="closeMenu()">À propos</a>
     <a href="#skills" (click)="closeMenu()">Compétences</a>
     <a href="#services" (click)="closeMenu()">Services</a>
     <a href="#projects" (click)="closeMenu()">Projets</a>
@@ -98,7 +96,7 @@
   }
 
   <main>
-    <!-- ACCUEIL : la photo du profil est définie dans portfolio-data.ts -->
+    <!-- ACCUEIL -->
     <section class="hero panel" aria-labelledby="hero-title">
       <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
@@ -198,8 +196,8 @@
       </div>
     </section>
 
-    <div class="two-column" id="about">
-      <section class="about panel" aria-labelledby="about-title">
+    <div class="two-column">
+      <section class="about panel scroll-reveal" aria-labelledby="about-title" appScrollReveal>
         <div class="about-portrait">
           <img
             [src]="profile.portraitAbout"
@@ -254,7 +252,7 @@
         </div>
       </section>
 
-      <section class="skills panel" id="skills" aria-labelledby="skills-title">
+      <section class="skills panel scroll-reveal" id="skills" aria-labelledby="skills-title" appScrollReveal>
         <p class="section-index"><span>02</span> COMPÉTENCES & OUTILS</p>
         <h2 class="visually-hidden" id="skills-title">
           Mes compétences techniques
@@ -277,9 +275,9 @@
     </div>
 
     <section
-      class="panel services"
+      class="panel services scroll-reveal"
       id="services"
-      aria-labelledby="services-title"
+      aria-labelledby="services-title" appScrollReveal
     >
       <p class="section-index"><span>03</span> CE QUE JE PEUX RÉALISER</p>
       <h2 class="visually-hidden" id="services-title">
@@ -308,13 +306,27 @@
               />
               <rect x="8" y="8" width="8" height="8" rx="2" />
             </svg>
-            } @default {
-            <svg viewBox="0 0 24 24" fill="none">
-              <rect x="3" y="3" width="18" height="18" rx="3" />
-              <circle cx="9" cy="9" r="2" />
-              <path d="m7 18 4-5 2 2 2-3 4 6" />
-            </svg>
-            } }
+            }
+            @case ('wordpress') {
+              <svg lucidePanelsTopLeft aria-hidden="true"></svg>
+            }
+            @case ('bot') {
+              <svg lucideBot aria-hidden="true"></svg>
+            }
+            @case ('deploy') {
+              <svg lucideCloudUpload aria-hidden="true"></svg>
+            }
+            @case ('database') {
+              <svg lucideDatabase aria-hidden="true"></svg>
+            }
+            @default {
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="9" cy="9" r="2" />
+                <path d="m7 18 4-5 2 2 2-3 4 6" />
+              </svg>
+            } 
+          }
           </div>
           <h3>{{ service.title }}</h3>
           <p>{{ service.description }}</p>
@@ -343,7 +355,13 @@
       </div>
       <div class="projects-grid">
         @for (project of visibleProjects; track project.slug) {
-        <article class="project-card">
+        
+          <article
+            class="project-card scroll-reveal"
+            appScrollReveal
+            [style.--reveal-delay]="($index % 3) * 110 + 'ms'"
+          >
+
           <a
             class="project-main-link"
             [href]="project.demo || project.github"
@@ -364,7 +382,7 @@
               </div>
 
               @if (project.image) {
-              <!-- Image réelle au milieu -->
+              
               <img
                 class="project-preview-image"
                 [src]="project.image"
@@ -487,10 +505,10 @@
       </h2>
       <div class="timeline">
         @for (item of timeline; track item.institution) {
-        <div class="timeline-step">
+        <div class="timeline-step scroll-reveal" appScrollReveal>
           <div class="timeline-dot"></div>
           <span class="timeline-year">{{ item.year }}</span>
-          <h3>{{ item.title }}</h3>
+          <h3 class="scroll-reveal" appScrollReveal>{{ item.title }}</h3>
           <strong>{{ item.institution }}</strong>
           <p>{{ item.detail }}</p>
         </div>
@@ -499,7 +517,7 @@
     </section>
 
     <section class="panel contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact-intro">
+      <div class="contact-intro scroll-reveal" appScrollReveal>
         <p class="section-index"><span>06</span> PRENONS CONTACT</p>
         <h2 id="contact-title">
           Construisons quelque chose d'<em>utile ensemble.</em>
@@ -509,7 +527,7 @@
           d'en discuter.
         </p>
       </div>
-      <form class="contact-form" (ngSubmit)="sendMessage()">
+      <form class="contact-form scroll-reveal" (ngSubmit)="sendMessage()" appScrollReveal>
         <div class="form-two">
           <label
             >Votre nom
@@ -558,7 +576,7 @@
         }
       </form>
       
-<aside class="contact-details">
+<aside class="contact-details scroll-reveal" appScrollReveal>
 
   <!-- Localisation -->
   <div class="contact-item">

@@ -175,7 +175,29 @@ export const services = [
   { icon: 'web', title: 'Développement web', description: 'Interfaces modernes, responsives et adaptées aux besoins des utilisateurs.' },
   { icon: 'code', title: 'Développement d\'API', description: 'Conception d\'API et intégration de fonctionnalités côté serveur.' },
   { icon: 'ai', title: 'Intégration IA', description: 'Fonctionnalités d\'intelligence artificielle et recherche documentaire RAG.' },
-  { icon: 'figma', title: 'Conception UI/UX', description: 'Maquettes et interfaces claires, cohérentes et faciles à utiliser.' }
+  { icon: 'figma', title: 'Conception UI/UX & logos', description: 'Création de maquettes, d\'interfaces et de logos adaptés aux projets.' },
+
+{
+  icon: 'wordpress',
+  title: 'Sites & plateformes WordPress',
+  description: 'Création de sites vitrines et de plateformes WordPress adaptés aux besoins des utilisateurs.'
+},
+{
+  icon: 'bot',
+  title: 'Chatbots & agents IA',
+  description: 'Conception de chatbots et d\'agents IA pour assister les utilisateurs et automatiser des tâches.'
+},
+{
+  icon: 'deploy',
+  title: 'Déploiement web',
+  description: 'Mise en ligne et configuration de sites web et d\'applications.'
+},
+{
+  icon: 'database',
+  title: 'Modélisation de bases de données',
+  description: 'Conception et structuration de bases de données relationnelles.'
+}
+
 ];
 
 export const timeline = [
