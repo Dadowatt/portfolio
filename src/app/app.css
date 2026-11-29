@@ -1295,11 +1295,17 @@ h2 em {
   .topbar {
     height: 74px;
   }
-  .nav-mobile {
-    left: 13px;
-    right: 13px;
-    top: 72px;
-  }
+ 
+.nav-mobile {
+  position: fixed;
+  top: 74px;
+  left: 13px;
+  right: 13px;
+  z-index: 40;
+  max-height: calc(100dvh - 85px);
+  overflow-y: auto;
+}
+
   .hero {
     grid-template-columns: 1fr;
   }
@@ -1315,6 +1321,17 @@ h2 em {
     height: calc(100% - 25px);
     bottom: 30px;
   }
+
+.hero-stat-bar {
+  position: absolute;
+  bottom: 15px;
+  left: 5%;
+  right: 5%;
+  width: 90%;
+  margin: 0;
+  z-index: 4;
+}
+
   .orbit {
     width: 350px;
     height: 350px;
@@ -1440,16 +1457,7 @@ h2 em {
     transform: none;
   }
 }
-@media (max-width: 768px) {
-  .hero-stat-bar {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    right: auto;
-    width: 90%;
-    margin: 20px auto 0;
-  }
-}
+
 .contact-form .btn-gold svg {
   width: 16px;
   height: 16px;

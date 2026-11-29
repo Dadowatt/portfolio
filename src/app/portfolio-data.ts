@@ -77,6 +77,21 @@ export const projects: PortfolioProject[] = [
   },
 
   {
+    slug: 'maktabaislam',
+    name: 'Maktaba.islam',
+    category: 'Application web · Bibliothèque numérique',
+    description: 'Bibliothèque numérique islamique permettant de consulter des ouvrages, gérer ses favoris, suivre des auteurs et organiser ses lectures.',
+    technologies: ['PHP', 'Laravel', 'MySQL', 'Bootstrap 5'],
+    image: '/images/projects/maktabislam.png',
+    github: 'https://github.com/Dadowatt/Projet-maktabislamiya',
+    githubLabel: 'Code source',
+    demo: 'https://drive.google.com/file/d/1KYYLMKJ3WZJWSRN86zRvu0TLPKyJvHYb/view',
+    demoLabel: 'Voir la démo',
+    previewLabel: 'Maktaba.islam',
+    previewCategory: 'Bibliothèque numérique'
+  },
+
+  {
     slug: 'ecostock',
     name: 'Eco-Stock',
     category: 'Application web · Gestion',
