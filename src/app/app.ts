@@ -78,6 +78,38 @@ export class App {
     this.menuOpen = false;
   }
 
+
+    currentProjectPage = 1;
+    readonly projectsPerPage = 6;
+
+    get totalProjectPages(): number {
+      return Math.ceil(this.projects.length / this.projectsPerPage);
+    }
+
+    get visibleProjects() {
+      const start = (this.currentProjectPage - 1) * this.projectsPerPage;
+      return this.projects.slice(start, start + this.projectsPerPage);
+    }
+
+    get projectPageNumbers(): number[] {
+      return Array.from(
+        { length: this.totalProjectPages },
+        (_, index) => index + 1
+      );
+    }
+                  
+    changeProjectPage(page: number): void {
+      if (page < 1 || page > this.totalProjectPages) return;
+
+      this.currentProjectPage = page;
+
+      document.getElementById('projects')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+
+
   async sendMessage(): Promise<void> {
     if (this.isSending) {
       return;

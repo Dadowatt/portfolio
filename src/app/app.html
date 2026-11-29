@@ -342,7 +342,7 @@
         >
       </div>
       <div class="projects-grid">
-        @for (project of projects; track project.slug) {
+        @for (project of visibleProjects; track project.slug) {
         <article class="project-card">
           <a
             class="project-main-link"
@@ -350,50 +350,48 @@
             target="_blank"
             rel="noopener noreferrer"
             [attr.aria-label]="(project.demo ? 'Voir la démonstration de ' : 'Ouvrir le dépôt GitHub de ') + project.name"
-          >    
-        <div
-          class="project-preview"
-          [class]="'project-preview preview-' + project.slug"
-        >
-          <!-- En-tête conservé pour tous les projets -->
-          <div class="fake-browser">
-            <span></span>
-            <span></span>
-            <span></span>
-            <i>portfolio / {{ project.slug }}</i>
-          </div>
-
-          @if (project.image) {
-            <!-- Image réelle au milieu -->
-            <img
-              class="project-preview-image"
-              [src]="project.image"
-              [alt]="'Aperçu du projet ' + project.name"
-              loading="lazy"
-            />
-          } @else {
-            <!-- Aperçu initial pour les projets sans image -->
-            <div class="preview-internal">
-              <span class="preview-topline">
-                PROJET • {{ project.previewCategory }}
-              </span>
-              <strong>{{ project.previewLabel }}</strong>
-              <div class="preview-bars">
-                <i></i><i></i><i></i>
+          >
+            <div
+              class="project-preview"
+              [class]="'project-preview preview-' + project.slug"
+            >
+              <!-- En-tête conservé pour tous les projets -->
+              <div class="fake-browser">
+                <span></span>
+                <span></span>
+                <span></span>
+                <i>portfolio / {{ project.slug }}</i>
               </div>
-              <div class="preview-tiles">
-                <span></span><span></span><span></span>
-              </div>
-            </div>
 
-            <div class="preview-overlay">
-              <span>
-                {{ project.demo ? 'Voir la démo' : 'Voir sur GitHub' }}
-              </span>
-              <svg lucideArrowUpRight aria-hidden="true"></svg>
+              @if (project.image) {
+              <!-- Image réelle au milieu -->
+              <img
+                class="project-preview-image"
+                [src]="project.image"
+                [alt]="'Aperçu du projet ' + project.name"
+                loading="lazy"
+              />
+              } @else {
+              <!-- Aperçu initial pour les projets sans image -->
+              <div class="preview-internal">
+                <span class="preview-topline">
+                  PROJET • {{ project.previewCategory }}
+                </span>
+                <strong>{{ project.previewLabel }}</strong>
+                <div class="preview-bars"><i></i><i></i><i></i></div>
+                <div class="preview-tiles">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="preview-overlay">
+                <span>
+                  {{ project.demo ? 'Voir la démo' : 'Voir sur GitHub' }}
+                </span>
+                <svg lucideArrowUpRight aria-hidden="true"></svg>
+              </div>
+              }
             </div>
-          }
-        </div>
 
             <div class="project-body">
               <span class="project-category">{{ project.category }}</span>
@@ -445,6 +443,37 @@
         </article>
         }
       </div>
+
+      @if (totalProjectPages > 1) {
+      <nav class="projects-pagination" aria-label="Pagination des projets">
+        <button
+          type="button"
+          [disabled]="currentProjectPage === 1"
+          (click)="changeProjectPage(currentProjectPage - 1)"
+        >
+          Précédent
+        </button>
+
+        @for (page of projectPageNumbers; track page) {
+        <button
+          type="button"
+          [class.active]="currentProjectPage === page"
+          [attr.aria-current]="currentProjectPage === page ? 'page' : null"
+          (click)="changeProjectPage(page)"
+        >
+          {{ page }}
+        </button>
+        }
+
+        <button
+          type="button"
+          [disabled]="currentProjectPage === totalProjectPages"
+          (click)="changeProjectPage(currentProjectPage + 1)"
+        >
+          Suivant
+        </button>
+      </nav>
+      }
     </section>
 
     <section

@@ -59,6 +59,18 @@ export const projects: PortfolioProject[] = [
     previewCategory: 'Orientation administrative'
   },
   {
+    slug: 'jojnews',
+    name: 'JOJ News',
+    image: '/images/projects/jojnews.png',
+    category: 'Application web · Actualités sportives',
+    description: 'Application web de publication d\'actualités sportives avec gestion des articles, commentaires et notifications automatiques par e-mail.',
+    technologies: ['Django', 'MySQL', 'Bootstrap 5', 'Django Signals'],
+    github: 'https://github.com/Dadowatt/joj_news',
+    githubLabel: 'Code source',
+    previewLabel: 'JOJ News',
+    previewCategory: 'Actualités sportives'
+  },
+  {
     slug: 'ecostock',
     name: 'Eco-Stock',
     category: 'Application web · Gestion',
