@@ -71,7 +71,7 @@ export const projects: PortfolioProject[] = [
     github: 'https://github.com/Dadowatt/sunu-idee_refactoring_vite',
     githubLabel: 'Code V2 · IA',
     demo: 'https://sunuidees.netlify.app/',
-    demoLabel: 'Voir la démo (V1 sans IA)',
+    demoLabel: 'Voir le site en ligne',
     previewLabel: 'Sunu-Idées',
     previewCategory: 'Partage d\'idées'
   },
@@ -85,8 +85,8 @@ export const projects: PortfolioProject[] = [
     image: '/images/projects/jojnews.png',
     github: 'https://github.com/Dadowatt/joj_news',
     githubLabel: 'Code source',
-    demo: 'https://drive.google.com/file/d/1XtALGiF0rgwY6TfKPx7pwa3zOrjkVtFW/view',
-    demoLabel: 'Voir la démo',
+    demo: 'https://joj-news.alwaysdata.net/',
+    demoLabel: 'Voir le site en ligne',
     previewLabel: 'JOJ News',
     previewCategory: 'Actualités sportives'
   },
@@ -116,7 +116,7 @@ export const projects: PortfolioProject[] = [
     github: 'https://github.com/Dadowatt/STA_system',
     githubLabel: 'Code source',
     demo: 'https://dadowatt.pythonanywhere.com/',
-    demoLabel: 'Tester l\'application',
+    demoLabel: 'Voir le site en ligne',
     previewLabel: 'STA System',
     previewCategory: 'Suivi des activités'
   },
