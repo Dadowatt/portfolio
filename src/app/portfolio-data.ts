@@ -60,6 +60,21 @@ export const projects: PortfolioProject[] = [
     previewLabel: 'AdmiGuide',
     previewCategory: 'Orientation administrative'
   },
+
+  {
+    slug: 'sunuidees',
+    name: 'Sunu-Idées',
+    category: 'Application web · IA',
+    description: 'Plateforme de partage anonyme d\'idées avec classification automatique par IA et gestion interactive des publications.',
+    technologies: ['JavaScript', 'Vite', 'Supabase', 'OpenRouter'],
+    image: '/images/projects/sunuidees.png',
+    github: 'https://github.com/Dadowatt/sunu-idee_refactoring_vite',
+    githubLabel: 'Code V2 · IA',
+    demo: 'https://sunuidees.netlify.app/',
+    demoLabel: 'Voir la démo (V1 sans IA)',
+    previewLabel: 'Sunu-Idées',
+    previewCategory: 'Partage d\'idées'
+  },
   
   {
     slug: 'jojnews',
@@ -89,6 +104,21 @@ export const projects: PortfolioProject[] = [
     demoLabel: 'Voir la démo',
     previewLabel: 'Maktaba.islam',
     previewCategory: 'Bibliothèque numérique'
+  },
+
+  {
+    slug: 'sta',
+    name: 'STA — Traçabilité d\'Activité',
+    category: 'Application web · Gestion',
+    description: 'Application web permettant de centraliser et suivre les activités d\'une équipe de développement avec recherche, filtrage et gestion des accès.',
+    technologies: ['Python', 'Django', 'MySQL', 'Bootstrap 5'],
+    image: '/images/projects/sta.png',
+    github: 'https://github.com/Dadowatt/STA_system',
+    githubLabel: 'Code source',
+    demo: 'https://dadowatt.pythonanywhere.com/',
+    demoLabel: 'Tester l\'application',
+    previewLabel: 'STA System',
+    previewCategory: 'Suivi des activités'
   },
 
   {
@@ -140,32 +170,7 @@ export const projects: PortfolioProject[] = [
     previewLabel: 'Assistant RAG',
     previewCategory: 'Questions sur documents'
   },
-  {
-    slug: 'sunuidees',
-    name: 'Sunu-Idées',
-    category: 'Application web · IA',
-    description: 'Plateforme de partage anonyme d\'idées avec classification automatique par IA et gestion interactive des publications.',
-    technologies: ['JavaScript', 'Vite', 'Supabase', 'OpenRouter'],
-    github: 'https://github.com/Dadowatt/sunu-idee_refactoring_vite',
-    githubLabel: 'Code V2 · IA',
-    demo: 'https://sunuidees.netlify.app/',
-    demoLabel: 'Voir la démo (V1 sans IA)',
-    previewLabel: 'Sunu-Idées',
-    previewCategory: 'Partage d\'idées'
-  },
-  {
-    slug: 'sta',
-    name: 'STA — Traçabilité d\'Activité',
-    category: 'Application web · Gestion',
-    description: 'Application web permettant de centraliser et suivre les activités d\'une équipe de développement avec recherche, filtrage et gestion des accès.',
-    technologies: ['Python', 'Django', 'MySQL', 'Bootstrap 5'],
-    github: 'https://github.com/Dadowatt/STA_system',
-    githubLabel: 'Code source',
-    demo: 'https://drive.google.com/file/d/1jMohN4irMmKfoHdXh4gqkJiSd796pUqV/view',
-    demoLabel: 'Voir la démo',
-    previewLabel: 'STA System',
-    previewCategory: 'Suivi des activités'
-  }
+
 ];
 
 export const skills = [
