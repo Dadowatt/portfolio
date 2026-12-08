@@ -16,7 +16,7 @@ export const profile = {
   cv: '/documents/CV-Dado-Watt.pdf',
   location: 'Dakar, Sénégal',
   phone: '(+221) 77-665-54-20',
-  availability: 'Lun - Vend (9H - 22H)',
+  availability: 'Lun - Ven (9H - 22H)',
 };
 
 export interface PortfolioProject {

@@ -752,7 +752,7 @@ h2 em {
   flex: 1;
 }
 .project-preview {
-  height: 220px;
+  height: 250px;
   overflow: hidden;
   position: relative;
   background: linear-gradient(145deg, #0f2a2b, #102026 75%);
