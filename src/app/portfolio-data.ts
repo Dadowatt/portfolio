@@ -65,15 +65,21 @@ export const projects: PortfolioProject[] = [
     slug: 'sunuidees',
     name: 'Sunu-Idées',
     category: 'Application web · IA',
-    description: 'Plateforme de partage anonyme d\'idées avec classification automatique par IA et gestion interactive des publications.',
-    technologies: ['JavaScript', 'Vite', 'Supabase', 'OpenRouter'],
+    description: 'Boîte à idées collaborative et anonyme permettant aux étudiants de partager et de soutenir des idées, avec classification automatique par IA.',
+    technologies: ['Angular 22', 'Django REST', 'PostgreSQL', 'OpenRouter'],
     image: '/images/projects/sunuidees.png',
-    github: 'https://github.com/Dadowatt/sunu-idee_refactoring_vite',
-    githubLabel: 'Code V2 · IA',
-    demo: 'https://sunuidees.netlify.app/',
+    github: 'https://github.com/sunu-idees/sunu-idees_frontend',
+    githubLabel: 'Frontend',
+    extraGithub: [
+      {
+        label: 'Backend',
+        url: 'https://github.com/sunu-idees/sunu-idees_backend'
+      }
+    ],
+    demo: 'https://sunu-idees-1l5k.netlify.app/',
     demoLabel: 'Voir le site en ligne',
     previewLabel: 'Sunu-Idées',
-    previewCategory: 'Partage d\'idées'
+    previewCategory: 'Boîte à idées collaborative'
   },
   
   {
